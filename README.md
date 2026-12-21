@@ -2,11 +2,11 @@
 
 ## Dataset Download Links
 
-* **CCTVFights CLIP**: [Google Drive Link](https://drive.google.com/file/d/13DS0co9lIdA6v-5Iy0SsNAx_F1M3u50i/view?usp=sharing)
-* **CCTVFights Eventframe**: [Google Drive Link](https://drive.google.com/file/d/1K4kXSksC43H_OcId_3glYjwWK0OtKNxC/view?usp=sharing)
+* **CCTVFights CLIP**: [Baidu Netdisk Link]
+* **CCTVFights Eventframe**: [Baidu Netdisk Link](https://pan.baidu.com/s/1Z6nrLY2jAVV7jteK7zEbHQ?pwd=iaq9)
 
-* **UBNormal CLIP**: [Google Drive Link](https://drive.google.com/file/d/1Kj7NmI_A-rGSsNr_Ss8qMKCfuIgecitO/view?usp=sharing)
-* **UBNormal Eventframe**: [Google Drive Link](https://drive.google.com/file/d/1SRwM6x9VMO4lnMMLaprNFSVZkMXiKRvs/view?usp=sharing)
+* **UBNormal CLIP**: [Baidu Netdisk Link]
+* **UBNormal Eventframe**: [Baidu Netdisk Link](https://pan.baidu.com/s/1sLS19uNu9_6FTK1G-ZlfrQ?pwd=vi45)
 
-* **UCFcrime CLIP**: [Google Drive Link](https://drive.google.com/file/d/11yoJXaJyEqE5EY6V-0v37rvl9MNgegxe/view?usp=sharing)
-* **UCFcrime Eventframe**: [Google Drive Link](https://drive.google.com/file/d/1Fi2A69ofR_LSbtOauWDG2SqzA_Htv4r6/view?usp=sharing)
+* **UCFcrime CLIP**: [Baidu Netdisk Link]
+* **UCFcrime Eventframe**: [Baidu Netdisk Link](https://pan.baidu.com/s/1Tw67Pk_Ys0LdErnLg8Z0xg?pwd=nrv5)
