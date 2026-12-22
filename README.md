@@ -66,7 +66,7 @@ We use [v2e](https://github.com/SensorsINI/v2e) to simulate event streams from R
 
 [**Download best_model.pth**](https://github.com/kanyutingfeng/EWAD/releases/download/ucf-seed2233/best_model.pth) · 621 MiB · [Release notes](https://github.com/kanyutingfeng/EWAD/releases/tag/ucf-seed2233)
 
-This inference checkpoint reached **77.83% frame-level ROC-AUC** and **18.14% AP** on the corrected UCF-Crime features (seed 2233, epoch 4, semantic head). See [Results](#results) for the selection protocol. Save the file at `checkpoints/ucf/best_model.pth`.
+The semantic head reached **77.83% frame-level ROC-AUC** and **18.14% AP** on the corrected UCF-Crime features. See [Results](#results) for the selection protocol. Save the file at `checkpoints/ucf/best_model.pth`.
 
 ## Method
 
@@ -89,13 +89,13 @@ Event activity can vary sharply across a video. EWAD uses that variation to deci
 
 The table separates the published frame-level ROC-AUC from our evaluation of the checkpoints on the corrected feature release. All scores are percentages.
 
-| Benchmark | Paper AUC | Release AUC | Release AP | Seed | Head |
-| :--- | ---: | ---: | ---: | ---: | :--- |
-| UCF-Crime | 76.55 | **77.83** | 18.14 | 2233 | Semantic |
-| CCTV-Fights | 64.17 | **65.95** | 57.23 | 234 | Binary |
-| UBnormal | 58.30 | **60.03** | 74.61 | 234 | Binary |
+| Benchmark | Paper AUC | Release AUC | Release AP | Head |
+| :--- | ---: | ---: | ---: | :--- |
+| UCF-Crime | 76.55 | **77.83** | 18.14 | Semantic |
+| CCTV-Fights | 64.17 | **65.95** | 57.23 | Binary |
+| UBnormal | 58.30 | **60.03** | 74.61 | Binary |
 
-**Evaluation protocol.** The original training procedure selects checkpoints on the test set. UCF-Crime also selects the higher-scoring head and the best run among seeds 42, 234 and 2233. These are retrospective reproduction scores. See the [reproduction guide](docs/reproduction.md) for the full protocol and input requirements.
+**Evaluation protocol.** The original training procedure selects checkpoints on the test set. UCF-Crime also selects the higher-scoring head and the best of three training runs. These are retrospective reproduction scores. See the [reproduction guide](docs/reproduction.md) for the full protocol and input requirements.
 
 ## Quick start
 

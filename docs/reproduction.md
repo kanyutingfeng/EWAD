@@ -6,13 +6,13 @@ Run these commands from the repository root. The six public dataset links supply
 
 ## Reference checkpoint results
 
-| Dataset | Seed | Epoch | Selected head | ROC-AUC (%) | AP (%) | Paper AUC (%) |
-| --- | ---: | ---: | --- | ---: | ---: | ---: |
-| UCF-Crime | **2233** | 4 | Semantic | **77.83** | 18.14 | 76.55 |
-| CCTV-Fights | 234 | 3 | Binary | 65.95 | 57.23 | 64.17 |
-| UBnormal | 234 | 8 | Binary | 60.03 | 74.61 | 58.30 |
+| Dataset | Selected head | ROC-AUC (%) | AP (%) | Paper AUC (%) |
+| --- | --- | ---: | ---: | ---: |
+| UCF-Crime | Semantic | **77.83** | 18.14 | 76.55 |
+| CCTV-Fights | Binary | 65.95 | 57.23 | 64.17 |
+| UBnormal | Binary | 60.03 | 74.61 | 58.30 |
 
-These are re-evaluations on corrected features. The published paper values are shown separately. The historical procedure uses periodic test-set evaluations for checkpoint selection and restores the best model after each epoch. UCF also selects the higher-scoring head and the best run among seeds 42, 234 and 2233. Account for this selection when interpreting results. The semantic anomaly score is one minus the softmax probability of the normal class. The evaluation repeats each window score over 16 source frames and reports frame-level ROC-AUC and average precision.
+These are re-evaluations on corrected features. The published paper values are shown separately. The historical procedure uses periodic test-set evaluations for checkpoint selection and restores the best model before continuing training. UCF also selects the higher-scoring head and the best of three training runs. Account for this selection when interpreting results. The semantic anomaly score is one minus the softmax probability of the normal class. The evaluation repeats each window score over 16 source frames and reports frame-level ROC-AUC and average precision.
 
 ## Quick start
 
@@ -25,7 +25,7 @@ python -m pip install -r requirements.txt
 
 Model construction looks for `~/.cache/clip/ViT-B-16.pt` and may download it on first use. For offline evaluation, populate the cache beforehand. The expected SHA-256 is `5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f`.
 
-1. Download the [UCF-Crime inference weights](https://github.com/kanyutingfeng/EWAD/releases/download/ucf-seed2233/best_model.pth) (seed 2233, epoch 4) and save the file at `checkpoints/ucf/best_model.pth`. The CCTV-Fights and UBnormal scores are provided for reference. Their weights are not included in this release.
+1. Download the [UCF-Crime inference weights](https://github.com/kanyutingfeng/EWAD/releases/download/ucf-seed2233/best_model.pth) and save the file at `checkpoints/ucf/best_model.pth`. The CCTV-Fights and UBnormal scores are provided for reference. Their weights are not included in this release.
 2. For UCF, place both `UCFCRIME_B16_Test_*_of_02.zip` files from `EWAD/FEATURES/UCFCRIME` in `downloads/`. Keep the official ZIP filenames. Remove older copies from that download folder before verification.
 3. Run the following commands. Each feature ZIP is independent. Extract them into a **common** feature directory and preserve the internal paths.
 
@@ -77,13 +77,13 @@ Extract `EWAD_training_assets.zip` into the repository root when training UCF or
 ~~~
 export RGB_ROOT=/path/to/UCFClipFeatures
 python code/run.py check ucf --features features --rgb "$RGB_ROOT"
-python code/run.py train ucf --features features --rgb "$RGB_ROOT" --output runs/ucf_2233
+python code/run.py train ucf --features features --rgb "$RGB_ROOT" --output runs/ucf
 python code/run.py check cctv --features features
-python code/run.py train cctv --features features --output runs/cctv_234
+python code/run.py train cctv --features features --output runs/cctv
 python code/run.py check ub --features features
-python code/run.py train ub --features features --output runs/ub_234
+python code/run.py train ub --features features --output runs/ub
 ~~~
 
-The `check` command validates paths and event feature hashes without launching training. UCF training uses RGB distillation. CCTV-Fights and UBnormal use event-only training. The default seeds and evaluation heads are defined in [metrics.json](../code/metrics.json). Training writes `best_model.pth` for inference and `best_checkpoint.pth` for the original training state. The historical field `ap` in the checkpoint stores the selected AUC. Keep training states separate from model exports and only load trusted files.
+The `check` command validates paths and event feature hashes without launching training. UCF training uses RGB distillation. CCTV-Fights and UBnormal use event-only training. The training defaults and evaluation heads are defined in [metrics.json](../code/metrics.json). Training writes `best_model.pth` for inference and `best_checkpoint.pth` for the original training state. The historical field `ap` in the checkpoint stores the selected AUC. Keep training states separate from model exports and only load trusted files.
 
 This repository covers feature-based temporal detection. Raw event generation, feature extraction and spatial localization are separate workflows.
