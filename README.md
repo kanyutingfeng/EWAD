@@ -10,3 +10,9 @@
 
 * **UCFcrime CLIP**: [Baidu Netdisk Link](https://pan.baidu.com/s/1WXGuGA8_mMvHSftzztz5_A?pwd=k14y)
 * **UCFcrime Eventframe**: [Baidu Netdisk Link](https://pan.baidu.com/s/1Tw67Pk_Ys0LdErnLg8Z0xg?pwd=nrv5)
+
+## EWAD · UCF-Crime checkpoint
+
+[**Download best_model.pth**](https://github.com/kanyutingfeng/EWAD/releases/download/ucf-seed2233/best_model.pth) · 621 MiB · [Release notes](https://github.com/kanyutingfeng/EWAD/releases/tag/ucf-seed2233)
+
+Use the [EWAD code and reproduction guide](https://github.com/kanyutingfeng/EWAD/tree/release/ewad-eccv2026#quick-start) with the UCF-Crime test features above. Save the weights at `checkpoints/ucf/best_model.pth` (seed 2233, epoch 4).
