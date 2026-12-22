@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use EWAD, the datasets or the released features, please cite our ECCV 2026 paper."
+title: "EWAD: Event-based Video Anomaly Detection"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Peng
+  - family-names: Yan
+    given-names: Yuting
+  - family-names: Pang
+    given-names: Guansong
+  - family-names: Sun
+    given-names: Yujia
+  - family-names: Yan
+    given-names: Qingsen
+  - family-names: Wang
+    given-names: Peng
+  - family-names: Zhang
+    given-names: Yanning
+repository-code: "https://github.com/kanyutingfeng/EWAD"
+preferred-citation:
+  type: conference-paper
+  title: "Towards Video Anomaly Detection from Event Streams: A Baseline and Benchmark Datasets"
+  authors:
+    - family-names: Wu
+      given-names: Peng
+    - family-names: Yan
+      given-names: Yuting
+    - family-names: Pang
+      given-names: Guansong
+    - family-names: Sun
+      given-names: Yujia
+    - family-names: Yan
+      given-names: Qingsen
+    - family-names: Wang
+      given-names: Peng
+    - family-names: Zhang
+      given-names: Yanning
+  conference:
+    name: "European Conference on Computer Vision (ECCV 2026)"
+  collection-title: "Computer Vision – ECCV 2026"
+  year: 2026
+  volume: 17076
+  start: 92
+  end: 109
+  doi: "10.1007/978-3-032-37038-9_6"
+  url: "https://doi.org/10.1007/978-3-032-37038-9_6"

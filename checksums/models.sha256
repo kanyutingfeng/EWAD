@@ -1,0 +1,3 @@
+cebb1b01637265ae35100283be4669f9467d4ec95163fc14f5cc5d9c8facff5f  checkpoints/ucf/best_model.pth
+25fc5849e2ac49027e8de5cbff626d65fcd01378227500bfde018cd4a63d5b49  checkpoints/cctv/best_model.pth
+f444a9597aae9b527bf59c02a3231e33a3cab1f16e1f0b6b1d47a49eb4136eda  checkpoints/ub/best_model.pth

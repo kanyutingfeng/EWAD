@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.bin
+*.zip
+*.log
+/.venv/
+/features/
+/checkpoints/
+/training_assets/
+/runs/
+/evidence/
+/netdisk/
