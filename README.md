@@ -13,6 +13,7 @@
   <a href="https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/9424.pdf"><strong>Paper PDF</strong></a> &nbsp;·&nbsp;
   <a href="https://doi.org/10.1007/978-3-032-37038-9_6"><strong>Springer</strong></a> &nbsp;·&nbsp;
   <a href="#downloads"><strong>Downloads</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/kanyutingfeng/EWAD/releases/download/ucf-seed2233/best_model.pth"><strong>Weights</strong></a> &nbsp;·&nbsp;
   <a href="#method"><strong>Method</strong></a> &nbsp;·&nbsp;
   <a href="#results"><strong>Results</strong></a> &nbsp;·&nbsp;
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
@@ -61,6 +62,12 @@ We use [v2e](https://github.com/SensorsINI/v2e) to simulate event streams from R
 
 </details>
 
+### UCF-Crime checkpoint
+
+[**Download best_model.pth**](https://github.com/kanyutingfeng/EWAD/releases/download/ucf-seed2233/best_model.pth) · 621 MiB · [Release notes](https://github.com/kanyutingfeng/EWAD/releases/tag/ucf-seed2233)
+
+This inference checkpoint reached **77.83% frame-level ROC-AUC** and **18.14% AP** on the corrected UCF-Crime features (seed 2233, epoch 4, semantic head). See [Results](#results) for the selection protocol. Save the file at `checkpoints/ucf/best_model.pth`.
+
 ## Method
 
 Event activity can vary sharply across a video. EWAD uses that variation to decide which moments to sample and how strongly they should influence each other.
@@ -98,7 +105,7 @@ Check the two UCF-Crime test ZIPs before extracting them. The verifier uses only
 python verify_archives.py downloads --dataset ucf --split test
 ```
 
-Extract the verified ZIPs into `features/`. Evaluation requires a CUDA GPU and the matching model export at `checkpoints/ucf/best_model.pth`. The six dataset links do not include model weights. The UCF-Crime inference weights (seed 2233, epoch 4) are pending upload. CCTV-Fights and UBnormal weights are not included.
+Extract the verified ZIPs into `features/` and save the [UCF-Crime checkpoint](#ucf-crime-checkpoint) at `checkpoints/ucf/best_model.pth`. Evaluation requires a CUDA GPU. Only the UCF-Crime weights are included in this release.
 
 ```bash
 python -m pip install -r requirements.txt

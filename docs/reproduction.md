@@ -25,11 +25,12 @@ python -m pip install -r requirements.txt
 
 Model construction looks for `~/.cache/clip/ViT-B-16.pt` and may download it on first use. For offline evaluation, populate the cache beforehand. The expected SHA-256 is `5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f`.
 
-1. Place the UCF-Crime inference weights (seed 2233, epoch 4) at `checkpoints/ucf/best_model.pth`. The CCTV-Fights and UBnormal scores are provided for reference. Their weights are not included in this release.
+1. Download the [UCF-Crime inference weights](https://github.com/kanyutingfeng/EWAD/releases/download/ucf-seed2233/best_model.pth) (seed 2233, epoch 4) and save the file at `checkpoints/ucf/best_model.pth`. The CCTV-Fights and UBnormal scores are provided for reference. Their weights are not included in this release.
 2. For UCF, place both `UCFCRIME_B16_Test_*_of_02.zip` files from `EWAD/FEATURES/UCFCRIME` in `downloads/`. Keep the official ZIP filenames. Remove older copies from that download folder before verification.
 3. Run the following commands. Each feature ZIP is independent. Extract them into a **common** feature directory and preserve the internal paths.
 
 ~~~
+sha256sum --check --ignore-missing checksums/models.sha256
 python verify_archives.py downloads --dataset ucf --split test
 mkdir -p features
 for file in downloads/UCFCRIME_B16_Test_*_of_02.zip; do unzip -nq "$file" -d features; done
