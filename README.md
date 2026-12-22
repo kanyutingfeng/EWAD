@@ -20,7 +20,7 @@
   <a href="#citation"><strong>BibTeX</strong></a>
 </p>
 
-**When does an anomaly begin?** EWAD learns to answer this question from video-level labels. At inference, it scores each time window using only brightness changes recorded as events. This is the official ECCV 2026 release of the temporal detection code, event frames and time-ordered CLIP features.
+**When does an anomaly begin?** EWAD learns to answer this question from video-level labels. At inference, it scores each time window using only brightness changes recorded as events. This is the official ECCV 2026 release of the temporal detection code, event frames and CLIP features.
 
 ## Datasets
 
@@ -46,7 +46,7 @@ We use [v2e](https://github.com/SensorsINI/v2e) to simulate event streams from R
 **For evaluation**, download the test feature ZIPs for your benchmark. **For a new encoder**, start with the denoised PNGs. Each ZIP contains complete videos and can be extracted independently into a shared directory.
 
 <details>
-<summary><strong>Release splits, file formats and time ordering</strong></summary>
+<summary><strong>Dataset splits and archive counts</strong></summary>
 
 | Dataset | Videos | Event frames | Train | Test | Additional videos | Feature ZIPs |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
@@ -54,19 +54,13 @@ We use [v2e](https://github.com/SensorsINI/v2e) to simulate event streams from R
 | CCTV-Fights | 1,000 | 95,868 | 843 | 157 | 0 | 6 train + 1 test |
 | UBnormal | 543 | 15,193 | 268 | 211 | 64 unlisted | 1 train + 1 test + 1 unlisted |
 
-- **UCF-Crime** includes 47 repaired videos and excludes `Normal_Videos307` and `Normal_Videos308`. The paper counts 1,900 videos.
-- **CCTV-Fights** follows the actual training and test lists. The paper reports a 750/250 split. Training additionally uses 1,582 UCF videos.
-- **UBnormal** includes 64 unlisted videos for completeness. They are excluded from training and evaluation.
-- Each video has ten NumPy files, one per crop, with shape `[T, 512]`. Evaluation uses view index 5. The released features match OpenAI CLIP ViT-B/16 applied to denoised event frames. The folder names retain the historical `eventbind` suffix.
-- Rows are already in chronological order. When loading PNGs, sort the final frame index numerically. Earlier feature archives have identical names and byte lengths. Use [the verification script](verify_archives.py) to detect them before extraction.
+For split definitions and file formats, see the [reproduction guide](docs/reproduction.md).
 
 </details>
 
 ### UCF-Crime checkpoint
 
-[**Download best_model.pth**](https://github.com/kanyutingfeng/EWAD/releases/download/ucf-seed2233/best_model.pth) · 621 MiB · [Release notes](https://github.com/kanyutingfeng/EWAD/releases/tag/ucf-seed2233)
-
-The semantic head reached **77.83% frame-level ROC-AUC** and **18.14% AP** on the corrected UCF-Crime features. See [Results](#results) for the selection protocol. Save the file at `checkpoints/ucf/best_model.pth`.
+[**Download our best UCF-Crime checkpoint**](https://github.com/kanyutingfeng/EWAD/releases/download/ucf-seed2233/best_model.pth) · `best_model.pth` · 621 MiB · [Release notes](https://github.com/kanyutingfeng/EWAD/releases/tag/ucf-seed2233)
 
 ## Method
 
@@ -87,7 +81,7 @@ Event activity can vary sharply across a video. EWAD uses that variation to deci
   <br><sub>Figure 3 from the paper. Blue curves show model scores. Pink bands mark annotated anomaly intervals.</sub>
 </p>
 
-The table separates the published frame-level ROC-AUC from our evaluation of the checkpoints on the corrected feature release. All scores are percentages.
+The table compares the paper’s frame-level ROC-AUC with our evaluation of the trained models. All scores are percentages.
 
 | Benchmark | Paper AUC | Release AUC | Release AP | Head |
 | :--- | ---: | ---: | ---: | :--- |
@@ -105,7 +99,7 @@ Check the two UCF-Crime test ZIPs before extracting them. The verifier uses only
 python verify_archives.py downloads --dataset ucf --split test
 ```
 
-Extract the verified ZIPs into `features/` and save the [UCF-Crime checkpoint](#ucf-crime-checkpoint) at `checkpoints/ucf/best_model.pth`. Evaluation requires a CUDA GPU. Only the UCF-Crime weights are included in this release.
+Extract the verified ZIPs into `features/` and save the [UCF-Crime checkpoint](#ucf-crime-checkpoint) at `checkpoints/ucf/best_model.pth`. Evaluation requires a CUDA GPU.
 
 ```bash
 python -m pip install -r requirements.txt
